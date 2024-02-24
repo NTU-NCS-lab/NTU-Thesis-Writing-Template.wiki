@@ -108,7 +108,7 @@ Substitution
 ```
 
 Example:
-```text
+```tex
 \begin{figure}[htbp]
     \begin{subfigure}{.3\columnwidth}
         \centering
@@ -196,5 +196,13 @@ Example:
 
 Result:
 ```tex
-
+\begin{table*}[t]
+    \centering
+    \caption{Team UAV systems in tracking tasks with different control allocation algorithms. The colored cell indicates an outperformed entry compared among control allocation algorithms in the same team configuration.} \label{tab:sim:conf_comp:tracking_diff_CA}
+    \begin{tabular}{|c c c | c c c c | c c | c c|}
+        ...
+    \end{tabular}
+\end{table*}
 ```
+
+Note that the extra `\\` in the end of `\caption` should be removed.
