@@ -8,6 +8,8 @@ Since VScode does not support `named group` according to this [issue](https://gi
 
 ## Replace Chapters and Section Titles.
 
+Replace the following commands in order.
+
 ### \subsubsection
 Find
 ```
@@ -15,7 +17,13 @@ Find
 ```
 Substitutions
 ```
-\\subsubsection*{$1}
+\\paragraph{$1}
+```
+
+<span style="color:red">Note</span>: the coloring feature is not supported for `\subsubsection` in IEEE template. Comment line 56-57 in `./NCS-Thesis-Style.cls` to avoid `\subsubsection` command vanishing.
+```tex
+\let\oldsubsubsection\subsubsection
+\renewcommand{\subsubsection}[1]{{\color{\ncs@titlecolor}\oldsubsubsection{#1}}}
 ```
 
 ### \subsection
